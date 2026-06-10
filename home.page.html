@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Crypto Market</ion-title>
+
+    <!-- 🔄 REFRESH BUTTON -->
+    <ion-buttons slot="end">
+      <ion-button (click)="loadData()">
+        🔄 Refresh
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- LOADING -->
+  <ion-item *ngIf="isLoading">
+    <ion-label>Loading data...</ion-label>
+  </ion-item>
+
+  <!-- SEARCH -->
+  <ion-item>
+    <ion-input
+      placeholder="Search coin (BTC, ETH...)"
+      [(ngModel)]="searchText"
+      (ionInput)="filterData()">
+    </ion-input>
+  </ion-item>
+
+  <!-- LIST -->
+  <ion-list>
+
+    <ion-item *ngFor="let crypto of filteredCryptos">
+
+      <ion-label>
+        <h2>{{ crypto.rank }}. {{ crypto.name }}</h2>
+        <p>{{ crypto.symbol }}</p>
+
+        <p>
+          24h:
+          <span [style.color]="getColor(crypto.percent_change_24h)">
+            {{ getArrow(crypto.percent_change_24h) }}
+            {{ crypto.percent_change_24h }}%
+          </span>
+        </p>
+      </ion-label>
+
+      <ion-badge slot="end" color="primary">
+        ${{ crypto.price_usd }}
+      </ion-badge>
+
+    </ion-item>
+
+  </ion-list>
+
+</ion-content>

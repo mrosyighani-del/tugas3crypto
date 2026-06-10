@@ -1,0 +1,46 @@
+ion-content {
+  --background: #0f172a;
+}
+
+/* HEADER */
+ion-toolbar {
+  --background: #111827;
+  --color: white;
+}
+
+/* SEARCH */
+ion-item {
+  --background: #1f2937;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+/* LIST ITEM */
+ion-item {
+  --background: #1e293b;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+/* TEXT */
+ion-label h2 {
+  color: white;
+  font-weight: bold;
+}
+
+ion-label p {
+  color: #94a3b8;
+}
+
+/* PRICE BADGE */
+ion-badge {
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+/* BUTTON */
+ion-button {
+  --background: #3b82f6;
+  --color: white;
+}
